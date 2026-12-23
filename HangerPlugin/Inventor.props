@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <InventorInteropPath>$(MSBuildThisFileDirectory)lib\Autodesk.Inventor.Interop.dll</InventorInteropPath>
+    <InventorInteropPath Condition="!Exists('$(InventorInteropPath)')">C:\Program Files\Autodesk\Inventor 2025\Bin\Public Assemblies\Autodesk.Inventor.Interop.dll</InventorInteropPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Autodesk.Inventor.Interop">
+      <HintPath>$(InventorInteropPath)</HintPath>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckInventorInterop" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(InventorInteropPath)')">
+    <Error Text="Не найден Autodesk.Inventor.Interop.dll. Положите его в папку lib решения (см. lib/README.md) либо установите Autodesk Inventor 2025." />
+  </Target>
+</Project>
